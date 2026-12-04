@@ -11,7 +11,7 @@ import { steerTo } from './ship.js';
 import { SCREEN_OVER, SCREEN_PLAY, SCREEN_TITLE, SCREEN_WIN } from './render.js';
 
 const START_SECONDS = 6;
-const PLAY_SECONDS = 34;
+const PLAY_SECONDS = 18;
 const SCAN_SECONDS = 40;
 const END_LIMIT_SECONDS = 900;
 

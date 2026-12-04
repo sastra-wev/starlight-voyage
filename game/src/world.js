@@ -171,7 +171,10 @@ function dockAt(state, body) {
  * Returns event bits.
  */
 export function stepWorld(state, control, dt) {
-  if (state.won || state.over) return EVENT_NONE;
+  if (state.won || state.over) {
+    state.scanTarget = null;
+    return EVENT_NONE;
+  }
   state.time += dt;
   if (state.messageTime > 0) state.messageTime -= dt;
   if (state.dockCooldown > 0) state.dockCooldown -= dt;
@@ -264,6 +267,7 @@ export function stepWorld(state, control, dt) {
   if (charted && mineralsCollected(state) >= MISSION.mineralsGoal) {
     // Sold ore still counts toward the goal: it was collected.
     state.won = true;
+    state.scanTarget = null;
     return events | EVENT_WIN;
   }
   return events;

@@ -68,7 +68,8 @@ export function createBodies(random) {
     },
   ];
   return defs.map((def) => {
-    const body = { ...def, scanned: false, visited: false, scanProgress: 0, dockDwell: 0 };
+    // Home port is known from the start; everything else is uncharted.
+    const body = { ...def, scanned: def.kind === BODY_STATION, visited: false, scanProgress: 0, dockDwell: 0 };
     // Procedural surface marks, fixed per body by the seed.
     body.marks = [];
     const count = def.features.includes('bands') ? 7 : 5;
